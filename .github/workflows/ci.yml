@@ -12,6 +12,13 @@ jobs:
     - uses: actions/checkout@v4
       with:
         fetch-depth: 0
+    - name: Cache apt dependency archives
+      uses: actions/cache@v4
+      with:
+        path: /var/cache/apt/archives
+        key: ${{ runner.os }}-apt-v1
+        restore-keys: |
+          ${{ runner.os }}-apt-
     - name: install dependencies
       run:
         sudo apt-get update
@@ -55,6 +62,13 @@ jobs:
     - uses: actions/checkout@v2
       with:
         fetch-depth: 0
+    - name: Cache apt dependency archives
+      uses: actions/cache@v4
+      with:
+        path: /var/cache/apt/archives
+        key: ${{ runner.os }}-apt-v1
+        restore-keys: |
+          ${{ runner.os }}-apt-
     - name: install dependencies
       run:
         sudo apt-get update
@@ -113,6 +127,13 @@ jobs:
     - uses: actions/checkout@v2
       with:
         fetch-depth: 0
+    - name: Cache apt dependency archives
+      uses: actions/cache@v4
+      with:
+        path: /var/cache/apt/archives
+        key: ${{ runner.os }}-apt-v1
+        restore-keys: |
+          ${{ runner.os }}-apt-
     - name: install dependencies
       run: sudo apt-get update && sudo apt-get install g++-mingw-w64 autoconf-archive
     - name: automake
